@@ -50,7 +50,7 @@ dynamic-assignment/
 Use the versions declared in `requirement.yml`:
 
 - Galaxy role `geerlingguy.mysql` version `6.5.0`
-- Collection `community.mysql`
+- Collection `community.mysql` version `4.2.1`
 
 From this directory:
 
