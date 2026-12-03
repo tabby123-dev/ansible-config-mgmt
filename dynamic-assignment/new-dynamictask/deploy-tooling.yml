@@ -14,7 +14,7 @@
           - tooling_version is defined
           - tooling_version is match('^[0-9a-f]{40}$')
           - tooling_environment is defined
-          - tooling_database is defined
+          - tooling_db_name is defined
         fail_msg: >-
           Required deployment variables are missing or tooling_version is not
           a full 40-character Git commit SHA. Check group_vars for this host.
@@ -25,7 +25,7 @@
           - "Host: {{ inventory_hostname }}"
           - "Environment: {{ tooling_environment }}"
           - "Application commit: {{ tooling_version }}"
-          - "Database: {{ tooling_database }}"
+          - "Database: {{ tooling_db_name }}"
           - "Role: {{ tooling_role }}"
 
   tasks:
