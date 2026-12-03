@@ -6,6 +6,19 @@
       - ansible_distribution_major_version == "8"
     fail_msg: "This role requires Oracle Linux 8"
 
+- name: Validate application database configuration
+  ansible.builtin.assert:
+    that:
+      - tooling_db_host is defined
+      - tooling_db_port is defined
+      - tooling_db_name is defined
+      - tooling_db_username is defined
+      - tooling_db_password is defined
+      - tooling_db_password | length > 0
+      - tooling_version is match('^[0-9a-f]{40}$')
+    fail_msg: "Database settings and a full application commit SHA are required."
+  no_log: true
+
 - name: Install Apache and Git
   ansible.builtin.dnf:
     name:
@@ -84,6 +97,42 @@
   loop_control:
     label: "{{ item.path }}"
   when:
-    - item.path != '/opt/tooling-source/html/functions.php'
     - item.path != '/opt/tooling-source/html/README.md'
   notify: Reload Apache
+
+- name: Create protected application configuration directory
+  ansible.builtin.file:
+    path: "{{ tooling_environment_file | dirname }}"
+    state: directory
+    owner: root
+    group: apache
+    mode: "0750"
+
+- name: Create protected application database environment file
+  ansible.builtin.template:
+    src: tooling.env.j2
+    dest: "{{ tooling_environment_file }}"
+    owner: root
+    group: apache
+    mode: "0640"
+  no_log: true
+  notify: Restart Apache
+
+- name: Create Apache systemd drop-in directory
+  ansible.builtin.file:
+    path: "{{ tooling_systemd_dropin | dirname }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Configure Apache to load protected application environment
+  ansible.builtin.copy:
+    dest: "{{ tooling_systemd_dropin }}"
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      [Service]
+      EnvironmentFile={{ tooling_environment_file }}
+  notify: Restart Apache
