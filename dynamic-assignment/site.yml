@@ -1,0 +1,12 @@
+---
+- name: Configure MySQL database server
+  hosts: dbservers
+  become: true
+
+  tasks:
+    - name: Install and configure MySQL using pinned Galaxy role
+      ansible.builtin.include_role:
+        name: geerlingguy.mysql
+
+- name: Import validated dynamic Tooling deployment
+  ansible.builtin.import_playbook: new-dynamictask/deploy-tooling.yml

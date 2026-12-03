@@ -1,0 +1,43 @@
+---
+- name: Verify environment-specific Tooling database access
+  hosts: webservers
+  become: true
+  gather_facts: false
+  serial: 1
+
+  pre_tasks:
+    - name: Validate database connection variables
+      ansible.builtin.assert:
+        that:
+          - tooling_db_host is defined
+          - tooling_db_port is defined
+          - tooling_db_name is defined
+          - tooling_db_username is defined
+          - tooling_db_password is defined
+        fail_msg: >-
+          Database connection variables are missing. Check the host's
+          group_vars file and ensure the Ansible Vault is loaded.
+      no_log: true
+
+  tasks:
+    - name: Execute a read-only query using the application database account
+      community.mysql.mysql_query:
+        login_host: "{{ tooling_db_host }}"
+        login_port: "{{ tooling_db_port }}"
+        login_user: "{{ tooling_db_username }}"
+        login_password: "{{ tooling_db_password }}"
+        login_db: "{{ tooling_db_name }}"
+        query: "SELECT 1 AS db_connection_ok"
+      register: tooling_db_check
+      no_log: true
+
+    - name: Confirm the application account can query its database
+      ansible.builtin.assert:
+        that:
+          - tooling_db_check.query_result[0][0].db_connection_ok | int == 1
+        success_msg: >-
+          {{ inventory_hostname }} successfully authenticated to
+          {{ tooling_db_name }} and executed a read-only query.
+        fail_msg: >-
+          Database authentication or query validation failed on
+          {{ inventory_hostname }}.

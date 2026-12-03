@@ -1,0 +1,34 @@
+---
+- name: Deploy Tooling application using dynamic roles
+  hosts: webservers
+  become: true
+  gather_facts: true
+  serial: 1
+
+  pre_tasks:
+    - name: Verify deployment variables
+      ansible.builtin.assert:
+        that:
+          - tooling_role is defined
+          - tooling_role == "tooling_web"
+          - tooling_version is defined
+          - tooling_version is match('^[0-9a-f]{40}$')
+          - tooling_environment is defined
+          - tooling_db_name is defined
+        fail_msg: >-
+          Required deployment variables are missing or tooling_version is not
+          a full 40-character Git commit SHA. Check group_vars for this host.
+
+    - name: Display deployment target
+      ansible.builtin.debug:
+        msg:
+          - "Host: {{ inventory_hostname }}"
+          - "Environment: {{ tooling_environment }}"
+          - "Application commit: {{ tooling_version }}"
+          - "Database: {{ tooling_db_name }}"
+          - "Role: {{ tooling_role }}"
+
+  tasks:
+    - name: Dynamically include Tooling deployment role
+      ansible.builtin.include_role:
+        name: "{{ tooling_role }}"

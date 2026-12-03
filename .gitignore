@@ -1,0 +1,10 @@
+# Never commit encrypted secret stores or local Vault passwords.
+/dynamic-assignment/group_vars/all/vault.yml
+/dynamic-assignment/group_vars/dbservers/vault.yml
+*.vault-pass
+.vault-pass
+
+# Local Ansible and editor artifacts.
+*.retry
+.ansible/
+.vscode/
