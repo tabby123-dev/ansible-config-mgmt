@@ -1,5 +1,6 @@
 ---
 tooling_role: tooling_web
 tooling_environment: production
-tooling_version: main
+# Promote only the exact commit that has passed UAT.
+tooling_version: "62fa149828e852cb2a49b0b228e5bd2739a44fd5"
 tooling_database: tooling_prod
