@@ -1,38 +1,26 @@
-Role Name
-=========
+# tooling_web role
 
-A brief description of the role goes here.
+Deploys the Tooling web application to Oracle Linux 8 hosts.
 
-Requirements
-------------
+## Responsibilities
 
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+- Validates required deployment and database variables.
+- Installs Apache, Git, and the PyMySQL driver used by the Ansible database verification playbook.
+- Checks out the application repository at an explicitly supplied 40-character commit SHA.
+- Copies the checked-out `html/` content into the configured document root.
+- Writes database connection settings to a root-owned, Apache-readable environment file.
+- Configures the Apache systemd service to load that environment file.
 
-Role Variables
---------------
+## Required variables
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+The role expects the following values from the target host's environment group variables:
 
-Dependencies
-------------
+- `tooling_version`: full 40-character Git commit SHA.
+- `tooling_db_host`, `tooling_db_port`, `tooling_db_name`.
+- `tooling_db_username`, `tooling_db_password`.
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
+Passwords should be provided through Ansible Vault. Do not put credentials in role defaults or source control.
 
-Example Playbook
-----------------
+## Important integration boundary
 
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
-
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
-
-License
--------
-
-BSD
-
-Author Information
-------------------
-
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+This role provisions the environment variables for the application process. The PHP source must read the `TOOLING_DB_*` environment variables for them to affect its database connection. This repository does not modify the separate PHP application source. Use `new-dynamictask/verify-tooling-db.yml` to validate database authentication and read-only query access from each web host; this is not a substitute for an application-level health check.
