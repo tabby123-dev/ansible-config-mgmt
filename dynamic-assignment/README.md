@@ -97,7 +97,7 @@ Create the encrypted file:
 ansible-vault create group_vars/all/vault.yml
 ```
 
-Add these variables in the Vault editor, replacing the placeholders with three different strong passwords:
+Add these variables in the Vault editor. Generate three different hexadecimal passwords (for example, run `openssl rand -hex 32` three times) so special characters cannot break the systemd environment-file format:
 
 ```yaml
 vault_mysql_root_password: "REPLACE_WITH_STRONG_MYSQL_ROOT_PASSWORD"
