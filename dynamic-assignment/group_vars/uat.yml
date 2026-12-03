@@ -3,7 +3,6 @@ tooling_role: tooling_web
 tooling_environment: uat
 # Candidate commit for UAT. Production should use this same SHA after approval.
 tooling_version: "62fa149828e852cb2a49b0b228e5bd2739a44fd5"
-tooling_database: tooling_uat
 tooling_db_host: "10.0.1.29"
 tooling_db_port: 3306
 tooling_db_name: tooling_uat
