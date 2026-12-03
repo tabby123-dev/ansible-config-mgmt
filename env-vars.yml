@@ -1,0 +1,9 @@
+---
+- name: Load environment-specific variables
+  hosts: all
+  tasks:
+    - name: Load variables for selected environment
+      ansible.builtin.include_vars:
+        file: "{{ playbook_dir }}/../env-vars/{{ target_env }}.yml"
+      tags:
+        - always
