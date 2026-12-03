@@ -1,4 +1,6 @@
 # Ansible Configuration Management
+
+> **Current dynamic assignment:** The actively maintained dynamic-role, HAProxy and MySQL implementation is documented in [dynamic-assignment/README.md](dynamic-assignment/README.md). The remaining top-level examples are retained as earlier project exercises.
 # Ansible Static Roles with Jenkins and GitHub
 Ansible project for managing Linux hosts over SSH. It includes a small
 environment inventory, a playbook for common host maintenance, and a role

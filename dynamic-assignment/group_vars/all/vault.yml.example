@@ -1,0 +1,6 @@
+---
+# Copy this file to vault.yml and replace each value using ansible-vault.
+# Never commit the real vault.yml file or plaintext credentials.
+vault_mysql_root_password: "REPLACE_WITH_A_STRONG_UNIQUE_PASSWORD"
+vault_tooling_prod_password: "REPLACE_WITH_A_DIFFERENT_STRONG_PASSWORD"
+vault_tooling_uat_password: "REPLACE_WITH_ANOTHER_STRONG_PASSWORD"
