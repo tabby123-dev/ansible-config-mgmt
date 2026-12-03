@@ -131,7 +131,7 @@ The application accounts are not MySQL administrators. The database server bind 
 
 ## Controlled application releases
 
-Both environment files use a full 40-character Git commit SHA for `tooling_version`. The current configured value is an initial pin; replace it with a commit that actually exists in the application repository before deployment if that revision is not available.
+Both environment files currently pin `tooling_version` to `62fa149828e852cb2a49b0b228e5bd2739a44fd5`. This full commit SHA was verified to exist in `tabby123-dev/tooling-solution`. Keep production deployment gated on successful UAT validation and approval of that exact commit.
 
 Release procedure:
 
