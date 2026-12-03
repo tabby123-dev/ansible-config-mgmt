@@ -19,11 +19,12 @@
     fail_msg: "Database settings and a full application commit SHA are required."
   no_log: true
 
-- name: Install Apache and Git
+- name: Install Apache, Git and MySQL Python driver
   ansible.builtin.dnf:
     name:
       - httpd
       - git
+      - python3-PyMySQL
     state: present
 
 - name: Ensure Apache is running
