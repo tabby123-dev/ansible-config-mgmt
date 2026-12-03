@@ -1,4 +1,3 @@
-
 ---
 - name: Deploy Tooling application using dynamic roles
   hosts: webservers
@@ -7,32 +6,25 @@
   serial: 1
 
   pre_tasks:
-    - name: Load UAT environment variables
-      ansible.builtin.include_vars:
-        file: "../group_vars/uat.yml"
-      when: "'uat' in group_names"
-
-    - name: Load production environment variables
-      ansible.builtin.include_vars:
-        file: "../group_vars/prod.yml"
-      when: "'prod' in group_names"
-
     - name: Verify deployment variables
       ansible.builtin.assert:
         that:
           - tooling_role is defined
           - tooling_role == "tooling_web"
           - tooling_version is defined
+          - tooling_version is match('^[0-9a-f]{40}$')
           - tooling_environment is defined
           - tooling_database is defined
-        fail_msg: "Required Tooling deployment variables are missing"
+        fail_msg: >-
+          Required deployment variables are missing or tooling_version is not
+          a full 40-character Git commit SHA. Check group_vars for this host.
 
     - name: Display deployment target
       ansible.builtin.debug:
         msg:
           - "Host: {{ inventory_hostname }}"
           - "Environment: {{ tooling_environment }}"
-          - "Branch: {{ tooling_version }}"
+          - "Application commit: {{ tooling_version }}"
           - "Database: {{ tooling_database }}"
           - "Role: {{ tooling_role }}"
 
